@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Business English B2</title>
+<meta name="theme-color" content="#1f4e79">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Business B2">
+<style>
+:root { --c: #1f4e79; --c2: #dde8f3; --bg: #f5f7fa; --ok: #1a7a3a; --ko: #b3261e; --txt: #1d1d1f; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; font-family: "Segoe UI", system-ui, Arial, sans-serif; background: var(--bg); color: var(--txt); -webkit-tap-highlight-color: transparent; }
+header { background: var(--c); color: #fff; padding: calc(14px + env(safe-area-inset-top)) 18px 14px; position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 12px; }
+header h1 { font-size: 18px; margin: 0; flex: 1; }
+header button { background: none; border: 1px solid #ffffff80; color: #fff; border-radius: 8px; padding: 6px 12px; font: inherit; cursor: pointer; }
+main { max-width: 760px; margin: 0 auto; padding: 18px; }
+h2 { color: var(--c); font-size: 17px; margin: 22px 0 10px; }
+.units { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; }
+.unit { background: #fff; border: 2px solid transparent; border-radius: 10px; padding: 10px 12px; cursor: pointer; text-align: left; font: inherit; color: inherit; box-shadow: 0 1px 2px #0001; }
+.unit.on { border-color: var(--c); background: var(--c2); }
+.unit b { color: var(--c); font-size: 12px; letter-spacing: 1px; display: block; }
+.unit small { color: #666; display: block; }
+.bar { height: 5px; background: #e5e9ef; border-radius: 3px; margin-top: 6px; overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--ok); }
+.modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 18px; }
+.mode { background: var(--c); color: #fff; border: 0; border-radius: 12px; padding: 18px 10px; font: inherit; font-weight: 600; font-size: 16px; cursor: pointer; }
+.mode span { display: block; font-size: 26px; margin-bottom: 4px; }
+.mode small { display: block; font-weight: 400; opacity: .85; font-size: 12px; margin-top: 3px; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.link { background: none; border: 0; color: var(--c); text-decoration: underline; cursor: pointer; font: inherit; padding: 0; }
+.card { background: #fff; border-radius: 16px; padding: 28px 24px; box-shadow: 0 2px 10px #0001; min-height: 260px; display: flex; flex-direction: column; justify-content: center; text-align: center; cursor: pointer; }
+.card .big { font-size: 28px; font-weight: 700; color: var(--c); }
+.card .def { font-size: 17px; margin-top: 16px; }
+.card .es { font-size: 17px; color: #555; font-style: italic; margin-top: 6px; }
+.card .ex { margin-top: 18px; padding: 12px; background: var(--bg); border-radius: 10px; font-size: 16px; }
+.card .hint { color: #999; font-size: 13px; margin-top: 18px; }
+.btns { display: flex; gap: 10px; margin-top: 14px; }
+.btns button, .btn { flex: 1; border: 0; border-radius: 10px; padding: 14px; font: inherit; font-weight: 600; font-size: 15px; cursor: pointer; background: var(--c2); color: var(--c); }
+.btn.pri, .btns .pri { background: var(--c); color: #fff; }
+.btns .ok { background: var(--ok); color: #fff; } .btns .ko { background: #f3d9d7; color: var(--ko); }
+.spk { background: var(--c2); border: 0; border-radius: 50%; width: 40px; height: 40px; font-size: 18px; cursor: pointer; vertical-align: middle; margin-left: 6px; }
+.meta { color: #666; font-size: 13px; margin: 6px 0 12px; display: flex; justify-content: space-between; }
+.q { background: #fff; border-radius: 16px; padding: 22px; box-shadow: 0 2px 10px #0001; }
+.q .kind { font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: var(--c); font-weight: 700; }
+.q .stem { font-size: 20px; margin: 10px 0 18px; line-height: 1.4; }
+.opt { display: block; width: 100%; text-align: left; background: var(--bg); border: 2px solid transparent; border-radius: 10px; padding: 13px 14px; margin: 8px 0; font: inherit; font-size: 16px; cursor: pointer; color: inherit; }
+.opt:hover:not(:disabled) { border-color: var(--c2); }
+.opt.ok { border-color: var(--ok); background: #e3f3e8; } .opt.ko { border-color: var(--ko); background: #fbe7e5; }
+.opt:disabled { cursor: default; color: inherit; }
+.fb { margin-top: 12px; font-size: 15px; min-height: 22px; }
+.score { font-size: 56px; font-weight: 800; color: var(--c); text-align: center; margin: 10px 0 0; }
+.fail { background: #fff; border-left: 4px solid var(--ko); border-radius: 8px; padding: 10px 12px; margin: 8px 0; font-size: 14px; }
+.fail b { color: var(--ok); }
+.prog { height: 6px; background: #e5e9ef; border-radius: 3px; margin-bottom: 14px; overflow: hidden; } .prog i { display: block; height: 100%; background: var(--c); transition: width .2s; }
+select { font: inherit; padding: 6px 8px; border-radius: 8px; border: 1px solid #ccc; }
+@media (max-width: 560px) { .modes { grid-template-columns: 1fr; } .card .big { font-size: 24px; } }
+</style>
+</head>
+<body>
+<header><h1>Business English B2</h1><button id="home" hidden>← Inicio</button></header>
+<main id="app"></main>
+<script>
+const D = /*DATA*/;
+const $ = s => document.querySelector(s);
+const app = $("#app");
+const LS = JSON.parse(localStorage.getItem("b2app") || '{"known":{},"best":{}}');
+const save = () => localStorage.setItem("b2app", JSON.stringify(LS));
+let sel = new Set(JSON.parse(localStorage.getItem("b2sel") || "[1]"));
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const units = () => D.filter(u => sel.has(u.n));
+const key = v => v[0];
+
+// voz inglesa del sistema (funciona sin internet en Windows / Android / iOS)
+let voice = null;
+const pickVoice = () => { const vs = speechSynthesis.getVoices(); voice = vs.find(v => v.lang === "en-GB") || vs.find(v => v.lang.startsWith("en")) || null; };
+if ("speechSynthesis" in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+function say(t, rate = 0.95) {
+  if (!("speechSynthesis" in window)) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(t.replace(/\bsb\b/g, "somebody").replace(/\bsth\b/g, "something").replace(/___/g, "blank"));
+  u.lang = "en-GB"; u.rate = rate; if (voice) u.voice = voice;
+  speechSynthesis.speak(u);
+}
+const spk = t => `<button class="spk" title="Escuchar" onclick="event.stopPropagation();say(${esc(JSON.stringify(t))})">🔊</button>`;
+
+$("#home").onclick = home;
+
+function home() {
+  $("#home").hidden = true;
+  const all = D.reduce((n, u) => n + u.vocab.length, 0), known = Object.keys(LS.known).length;
+  app.innerHTML = `
+    <h2>1. Elige las unidades</h2>
+    <div class="row" style="margin-bottom:8px"><button class="link" id="all">Todas</button> · <button class="link" id="none">Ninguna</button>
+      <span style="margin-left:auto;color:#666;font-size:13px">Expresiones dominadas: ${known} / ${all}</span></div>
+    <div class="units">${D.map(u => {
+      const k = u.vocab.filter(v => LS.known[key(v)]).length;
+      return `<button class="unit ${sel.has(u.n) ? "on" : ""}" data-n="${u.n}"><b>UNIT ${u.n}</b>${esc(u.en)}<small>${esc(u.es)}</small>
+        <div class="bar"><i style="width:${100 * k / u.vocab.length}%"></i></div></button>`; }).join("")}</div>
+    <h2>2. Practica</h2>
+    <div class="modes">
+      <button class="mode" id="m-v"><span>🗂️</span>Vocabulario<small>Tarjetas con audio</small></button>
+      <button class="mode" id="m-f"><span>💬</span>Frases<small>Español ↔ inglés</small></button>
+      <button class="mode" id="m-t"><span>🏁</span>Test final<small>20 preguntas</small></button>
+    </div>
+    <h2>3. Escucha y descarga</h2>
+    <div class="modes" style="grid-template-columns:1fr 1fr">
+      <button class="mode" id="m-a"><span>🎧</span>Audios<small>12 pistas de listening</small></button>
+      <a class="mode" href="Ingles_B2_Business_libro.pdf" target="_blank" style="text-decoration:none;text-align:center"><span>📘</span>Libro PDF<small>y cuaderno de audición</small></a>
+    </div>`;
+  $("#m-a").onclick = () => { $("#home").hidden = false; audios(); };
+  app.querySelectorAll(".unit").forEach(b => b.onclick = () => { const n = +b.dataset.n; sel.has(n) ? sel.delete(n) : sel.add(n); store(); home(); });
+  $("#all").onclick = () => { sel = new Set(D.map(u => u.n)); store(); home(); };
+  $("#none").onclick = () => { sel = new Set(); store(); home(); };
+  const need = f => () => sel.size ? (($("#home").hidden = false), f()) : alert("Elige al menos una unidad.");
+  $("#m-v").onclick = need(vocab); $("#m-f").onclick = need(frases); $("#m-t").onclick = need(test);
+}
+const store = () => localStorage.setItem("b2sel", JSON.stringify([...sel]));
+
+// ───────── Vocabulario: tarjetas ─────────
+function vocab() {
+  const pool = units().flatMap(u => u.vocab);
+  let q = shuffle(pool.filter(v => !LS.known[key(v)]));
+  if (!q.length) { if (!confirm("¡Ya dominas todas las expresiones de estas unidades! ¿Repasarlas de nuevo?")) return home(); q = shuffle(pool); }
+  let flipped = false, done = 0;
+  const total = q.length;
+  function show() {
+    if (!q.length) { app.innerHTML = `<div class="card"><div class="big">🎉 ¡Ronda terminada!</div><div class="def">${total} tarjetas repasadas.</div></div>
+      <div class="btns"><button class="pri" onclick="vocab()">Otra ronda</button><button onclick="test()">Hacer el test</button></div>`; return; }
+    const [e, def, es, ex] = q[0];
+    app.innerHTML = `<div class="meta"><span>Vocabulario · quedan ${q.length}</span><span>Toca la tarjeta para girarla</span></div>
+      <div class="prog"><i style="width:${100 * done / total}%"></i></div>
+      <div class="card" id="card">
+        <div class="big">${esc(e)} ${spk(e)}</div>
+        ${flipped ? `<div class="def">${esc(def)}</div><div class="es">${esc(es)}</div><div class="ex">${esc(ex)} ${spk(ex)}</div>`
+                  : `<div class="hint">¿Qué significa? Piénsalo y toca para comprobar</div>`}
+      </div>
+      <div class="btns">${flipped ? `<button class="ko" id="again">🔁 Otra vez</button><button class="ok" id="know">✓ Ya lo sé</button>`
+                                  : `<button class="pri" id="flip">Mostrar significado</button>`}</div>`;
+    const flip = () => { flipped = true; show(); };
+    $("#card").onclick = () => !flipped && flip();
+    if (!flipped) { $("#flip").onclick = flip; say(e); return; }
+    $("#know").onclick = () => { LS.known[key(q[0])] = 1; save(); q.shift(); done++; flipped = false; show(); };
+    $("#again").onclick = () => { const c = q.shift(); q.splice(Math.min(3, q.length), 0, c); flipped = false; show(); };
+  }
+  show();
+}
+
+// ───────── Frases ─────────
+let dir = "es";
+function frases() {
+  const list = shuffle(units().flatMap(u => u.frases));
+  let i = 0, shown = false;
+  function show() {
+    const [en, es] = list[i];
+    const front = dir === "es" ? es : en, back = dir === "es" ? en : es;
+    app.innerHTML = `<div class="meta"><span>Frases · ${i + 1} / ${list.length}</span>
+        <span><select id="dir"><option value="es">Español → inglés</option><option value="en">Inglés → español</option></select></span></div>
+      <div class="prog"><i style="width:${100 * (i + 1) / list.length}%"></i></div>
+      <div class="card" id="card">
+        <div class="def" style="font-size:21px;margin:0">${esc(front)} ${dir === "en" ? spk(en) : ""}</div>
+        ${shown ? `<div class="ex" style="font-size:19px;color:var(--c);font-weight:600">${esc(back)} ${dir === "es" ? spk(en) : ""}</div>`
+                : `<div class="hint">${dir === "es" ? "Dilo en voz alta en inglés y luego toca para comprobar" : "Tradúcela mentalmente y toca para comprobar"}</div>`}
+      </div>
+      <div class="btns"><button id="prev">← Anterior</button>${shown ? `<button class="pri" id="next">Siguiente →</button>` : `<button class="pri" id="rev">Ver respuesta</button>`}</div>`;
+    $("#dir").value = dir;
+    $("#dir").onchange = e => { dir = e.target.value; shown = false; show(); };
+    const reveal = () => { shown = true; show(); if (dir === "es") say(en); };
+    $("#card").onclick = () => !shown && reveal();
+    if (dir === "en" && !shown) say(en);
+    $("#prev").onclick = () => { i = (i - 1 + list.length) % list.length; shown = false; show(); };
+    if (shown) $("#next").onclick = () => { i = (i + 1) % list.length; shown = false; show(); };
+    else $("#rev").onclick = reveal;
+  }
+  show();
+}
+
+// ───────── Test final ─────────
+function distract(right, pool, n = 3) {
+  return shuffle([...new Set(pool)].filter(x => x !== right)).slice(0, n);
+}
+function makeTest(N = 20) {
+  const us = units(), all = D;
+  const V = us.flatMap(u => u.vocab), F = us.flatMap(u => u.frases), H = us.flatMap(u => u.huecos);
+  const poolV = V.length >= 8 ? V : all.flatMap(u => u.vocab);
+  const poolF = F.length >= 8 ? F : all.flatMap(u => u.frases);
+  const poolH = H.length >= 8 ? H : all.flatMap(u => u.huecos);
+  const canSpeak = "speechSynthesis" in window;
+  const gens = [
+    () => { const v = pick(V); return { kind: "¿Qué significa?", stem: v[0], say: v[0], right: v[2], opts: distract(v[2], poolV.map(x => x[2])), note: v[3] }; },
+    () => { const v = pick(V); return { kind: "¿Cómo se dice en inglés?", stem: v[2], right: v[0], opts: distract(v[0], poolV.map(x => x[0])), note: v[3] }; },
+    () => { const v = pick(V); return { kind: "Elige la definición", stem: v[0], say: v[0], right: v[1], opts: distract(v[1], poolV.map(x => x[1])), note: v[2] }; },
+    () => { const h = pick(H); return { kind: "Completa la frase", stem: h[0].replace("___", "______"), right: h[1], opts: distract(h[1], poolH.map(x => x[1])), say: h[0].replace("___", h[1]) }; },
+    () => { const f = pick(F); return { kind: "Traduce al inglés", stem: f[1], right: f[0], opts: distract(f[0], poolF.map(x => x[0])) }; },
+    ...(canSpeak ? [() => { const v = pick(V); return { kind: "Escucha y elige 🔊", stem: "", listen: v[0], say: v[0], right: v[0], opts: distract(v[0], poolV.map(x => x[0])), note: v[2] }; }] : []),
+  ];
+  const used = new Set(), qs = [];
+  for (let t = 0; qs.length < N && t < 500; t++) {
+    const q = gens[qs.length % gens.length]();
+    if (used.has(q.right) || q.opts.length < 3) continue;
+    used.add(q.right);
+    q.opts = shuffle([q.right, ...q.opts]);
+    qs.push(q);
+  }
+  return shuffle(qs);
+}
+const pick = a => a[Math.random() * a.length | 0];
+
+function test() {
+  $("#home").hidden = false;
+  const qs = makeTest(), fails = [];
+  let i = 0, ok = 0;
+  function show() {
+    if (i === qs.length) return result();
+    const q = qs[i];
+    app.innerHTML = `<div class="meta"><span>Test final · pregunta ${i + 1} / ${qs.length}</span><span>Aciertos: ${ok}</span></div>
+      <div class="prog"><i style="width:${100 * i / qs.length}%"></i></div>
+      <div class="q"><div class="kind">${q.kind}</div>
+        <div class="stem">${q.listen ? `<button class="btn pri" style="flex:none;padding:12px 18px" onclick="say(${esc(JSON.stringify(q.listen))},0.85)">🔊 Volver a escuchar</button>` : esc(q.stem) + (q.say && !q.kind.startsWith("Completa") ? spk(q.say) : "")}</div>
+        ${q.opts.map((o, k) => `<button class="opt" data-k="${k}">${esc(o)}</button>`).join("")}
+        <div class="fb" id="fb"></div>
+        <div class="btns" id="nx" hidden><button class="pri">${i + 1 === qs.length ? "Ver resultado" : "Siguiente →"}</button></div></div>`;
+    if (q.listen) say(q.listen, 0.85);
+    app.querySelectorAll(".opt").forEach(b => b.onclick = () => {
+      const good = q.opts[+b.dataset.k] === q.right;
+      app.querySelectorAll(".opt").forEach(x => { x.disabled = true; if (q.opts[+x.dataset.k] === q.right) x.classList.add("ok"); });
+      if (good) ok++; else { b.classList.add("ko"); fails.push(q); }
+      $("#fb").innerHTML = (good ? "✅ ¡Correcto!" : "❌ La respuesta correcta está en verde.") + (q.note ? `<br><span style="color:#666">${esc(q.note)}</span>` : "");
+      if (q.say && !q.listen) say(q.say);
+      $("#nx").hidden = false; $("#nx button").onclick = () => { i++; show(); };
+    });
+  }
+  function result() {
+    const pct = Math.round(100 * ok / qs.length), id = [...sel].sort((a, b) => a - b).join(",");
+    const prev = LS.best[id] || 0;
+    if (pct > prev) { LS.best[id] = pct; save(); }
+    const msg = pct >= 90 ? "¡Excelente! Nivel B2 dominado 🏆" : pct >= 70 ? "¡Muy bien! Repasa los fallos." : pct >= 50 ? "Aprobado. Vuelve a las tarjetas y repite." : "Hay que repasar: haz las tarjetas y vuelve a intentarlo.";
+    app.innerHTML = `<div class="q" style="text-align:center"><div class="kind">Resultado</div><div class="score">${pct}%</div>
+        <p>${ok} de ${qs.length} correctas · ${msg}</p><p style="color:#666;font-size:13px">Mejor marca en estas unidades: ${Math.max(pct, prev)}%</p></div>
+      ${fails.length ? `<h2>Repasa tus fallos</h2>` + fails.map(q => `<div class="fail">${esc(q.listen || q.stem)}<br>→ <b>${esc(q.right)}</b></div>`).join("") : ""}
+      <div class="btns"><button class="pri" onclick="test()">Repetir test</button><button onclick="home()">Inicio</button></div>`;
+  }
+  show();
+}
+
+// ───────── Audios ─────────
+function audios() {
+  const z = n => String(n).padStart(2, "0");
+  app.innerHTML = `<h2>Audios de listening</h2>
+    <p style="color:#666;font-size:14px;margin-top:0">Cada pista: vocabulario para repetir · diálogo normal y lento · verdadero/falso · elige A, B o C · traduce.
+    Los ejercicios 3 y 4 están en el <a href="Escucha_B2.pdf" target="_blank">cuaderno de audición (PDF)</a>.</p>
+    ${D.map(u => `<div class="q" style="padding:14px 16px;margin-bottom:10px"><div class="kind">Unit ${u.n}</div>
+      <div style="margin:4px 0 8px">${esc(u.en)} <small style="color:#666">· ${esc(u.es)}</small></div>
+      <audio controls preload="none" src="audio/unit_${z(u.n)}.mp3" style="width:100%"></audio></div>`).join("")}`;
+  // una sola pista a la vez
+  app.querySelectorAll("audio").forEach(a => a.onplay = () => app.querySelectorAll("audio").forEach(b => b !== a && b.pause()));
+}
+
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js");
+home();
+</script>
+</body>
+</html>

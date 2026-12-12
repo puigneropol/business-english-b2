@@ -1,0 +1,145 @@
+@page { size: A4; margin: 14mm 12mm 13mm 12mm; }
+* { box-sizing: border-box; }
+body { font-family: "Segoe UI", Arial, "Microsoft YaHei", sans-serif; font-size: 10pt; color: #1d1d1f; line-height: 1.45; margin: 0; }
+.page-break { break-before: page; }
+h1 { font-size: 21pt; margin: 0 0 4mm; color: #1f4e79; border-bottom: 2px solid #1f4e79; padding-bottom: 2mm; }
+h1 small { font-family: "KaiTi", "STKaiti", "Microsoft YaHei", serif; font-size: 17pt; color: #444; margin-left: 3mm; font-weight: normal; }
+h2 { font-size: 12.5pt; margin: 6mm 0 2.5mm; color: #1f4e79; break-after: avoid; }
+h3 { font-size: 11pt; margin: 0 0 1.5mm; }
+.unit-tag { font-size: 8pt; letter-spacing: 1.5pt; text-transform: uppercase; color: #1f4e79; font-weight: 700; margin-bottom: 1mm; }
+.meta { color: #666; font-size: 8.5pt; margin: -2mm 0 3mm; }
+.big, .hz { font-family: "Microsoft YaHei", "SimHei", sans-serif; }
+.big { font-size: 13pt; }
+.note { background: #fff6e5; border: 0.6pt solid #e7c9a0; border-radius: 2mm; padding: 2.5mm 3.5mm; margin: 4mm 0; }
+
+/* hanzi + pinyin */
+.zh { display: inline-flex; flex-direction: column; vertical-align: top; }
+.zh .py { font-size: 8pt; color: #8a8a8a; line-height: 1.2; }
+.zh .hz { font-size: 13pt; line-height: 1.35; }
+
+/* tablas */
+table { border-collapse: collapse; width: 100%; margin: 1mm 0 3mm; }
+th { background: #1f4e79; color: #fff; font-weight: 600; text-align: left; padding: 1.2mm 2mm; font-size: 8.5pt; }
+td { padding: 1mm 2mm; border-bottom: 0.4pt solid #ddd; vertical-align: middle; }
+table.vocab tr:nth-child(even) td { background: #f3f7fb; }
+table.vocab td:nth-child(2) { color: #1f4e79; white-space: nowrap; }
+table.vocab td i { color: #888; font-size: 8pt; }
+table.small td { padding: 0.15mm 1.5mm; font-size: 8pt; line-height: 1.3; }
+table.small .big { font-size: 10pt; }
+table.cols td:first-child, table.cols td:last-child { color: #999; font-size: 7.5pt; width: 8mm; }
+table.plain td { border: none; padding: 1.2mm 2mm; }
+table.plain td.big { color: #1f4e79; font-weight: 700; width: 12mm; }
+table.strokes td { padding: 0.5mm 2mm; } table.strokes td:first-child { font-size: 15pt; font-family: "KaiTi", "Microsoft YaHei"; }
+table.rules td:first-child { color: #1f4e79; font-weight: 700; width: 6mm; }
+table.rules td:nth-child(2) { width: 62mm; }
+td.seq { display: flex; gap: 1mm; }
+td.seq .box { width: 11mm; height: 11mm; }
+table.toc td.big { width: 40mm; white-space: nowrap; font-weight: 400; }
+table.toc td { padding: 0.6mm 2mm; }
+tr { break-inside: avoid; }
+
+/* libro del alumno */
+.dialog { background: #eef3f8; border-radius: 2mm; padding: 3mm 4mm; }
+.dialog .line { display: flex; gap: 3mm; align-items: flex-end; margin: 1mm 0; }
+.dialog .line b { color: #1f4e79; width: 5mm; padding-bottom: 1mm; }
+.dialog.text .zh { display: block; }
+.dialog.text .py { font-size: 9pt; }
+.dialog.text .hz { font-size: 14pt; line-height: 1.7; }
+.trad { font-size: 8.5pt; color: #666; font-style: italic; margin: 1.5mm 0 0; }
+.gram { border: 0.6pt solid #c9d7e6; border-radius: 2mm; padding: 3mm 4mm; margin: 0 0 3mm; break-inside: avoid; }
+.gram h3 { color: #1f4e79; }
+.gram p { margin: 0 0 2mm; }
+.pattern { display: inline-block; background: #1f4e79; color: #fff; padding: 0.8mm 3mm; border-radius: 1mm; font-size: 9.5pt; font-weight: 600; margin-bottom: 2mm; }
+ul.ex { list-style: none; padding: 0; margin: 0; }
+ul.ex li { display: flex; align-items: flex-end; gap: 5mm; margin: 0.8mm 0; }
+ul.ex .es { color: #555; font-size: 9pt; padding-bottom: 1mm; }
+.steps li { margin: 1mm 0; }
+
+/* cuaderno */
+.wb h2 { font-size: 11pt; }
+table.match td { border: none; padding: 1.2mm 1.5mm; }
+table.match td.num { color: #1f4e79; font-weight: 700; width: 7mm; }
+table.match td.blank { width: 22mm; color: #aaa; }
+.pygrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm 5mm; }
+.pyq { display: flex; align-items: flex-end; gap: 2mm; }
+.pyq .line { flex: 1; border-bottom: 0.6pt solid #888; height: 7mm; }
+.bank { display: flex; flex-wrap: wrap; gap: 2mm; margin-bottom: 2mm; border: 0.6pt dashed #1f4e79; padding: 2mm 3mm; border-radius: 2mm; }
+.chip { display: inline-block; border: 0.6pt solid #bbb; border-radius: 1.5mm; padding: 0.5mm 2mm; margin: 0 1.5mm 1mm 0; font-family: "Microsoft YaHei"; font-size: 12pt; }
+.bank .chip { border: none; margin: 0; }
+ol.sent { padding-left: 6mm; margin: 0; }
+ol.sent li { margin: 1.5mm 0 2.5mm; break-inside: avoid; }
+.pp { font-family: "Microsoft YaHei"; font-size: 12pt; color: #888; }
+.wline { border-bottom: 0.6pt solid #888; height: 9mm; }
+.readbox { background: #eef3f8; padding: 2.5mm 4mm; border-radius: 2mm; font-family: "Microsoft YaHei"; font-size: 12.5pt; }
+.readbox p { margin: 0.5mm 0; }
+.tf { color: #999; font-size: 10pt; margin-left: 4mm; }
+ol.sent .hz { font-size: 12.5pt; }
+
+/* caligrafía */
+.box { width: 14.4mm; height: 14.4mm; display: block; }
+.frames .box { width: 7.5mm; height: 7.5mm; }
+.frames { display: flex; flex-wrap: wrap; gap: 0.8mm; margin: 1mm 0 1.5mm; }
+.prow { display: flex; }
+.prow .box { margin-right: -0.35mm; margin-bottom: -0.35mm; }
+.cblock { break-inside: avoid; margin-bottom: 3mm; }
+.chead { display: flex; align-items: baseline; gap: 3mm; border-bottom: 0.6pt solid #c9d7e6; padding-bottom: 0.5mm; }
+.cbig { font-family: "KaiTi", "Microsoft YaHei"; font-size: 17pt; color: #1f4e79; }
+.cpy { font-size: 11pt; font-weight: 700; color: #1f4e79; }
+.cmean { flex: 1; font-size: 9pt; }
+.cn { font-size: 8pt; color: #888; }
+.also { font-size: 7.5pt; color: #777; min-height: 0; }
+.also i { color: #1f4e79; font-style: normal; }
+
+/* portada y separadores */
+.cover { height: 268mm; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; background: #1f4e79; color: #fff; margin: -1mm; border-radius: 3mm; }
+.cv-top { letter-spacing: 4pt; font-size: 11pt; opacity: .85; }
+.cv-zh { font-family: "KaiTi", "Microsoft YaHei"; font-size: 64pt; line-height: 1.1; margin: 8mm 0; }
+.cv-title { font-size: 46pt; font-weight: 800; letter-spacing: 2pt; }
+.cv-sub { font-size: 13pt; margin-top: 3mm; }
+.cv-box { display: flex; gap: 2mm; margin: 14mm 0; background: #fff; padding: 3mm; border-radius: 2mm; }
+.cv-box .box { width: 26mm; height: 26mm; }
+.cv-foot { font-size: 9pt; opacity: .85; max-width: 120mm; }
+.divider { height: 260mm; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 18pt; color: #1f4e79; letter-spacing: 2pt; }
+.dv-zh { font-family: "KaiTi", "Microsoft YaHei"; font-size: 80pt; margin: 6mm 0; }
+
+/* soluciones */
+.sols { columns: 2; column-gap: 8mm; font-size: 8.5pt; }
+.sol { break-inside: avoid; margin-bottom: 3mm; }
+.sol h3 { color: #1f4e79; font-size: 9.5pt; }
+.sol p { margin: 0.6mm 0; }
+
+/* tabla de pinyin (página apaisada) */
+@page land { size: A4 landscape; margin: 10mm 8mm 10mm 8mm; }
+section.land { page: land; }
+.land h1 { font-size: 17pt; margin-bottom: 2mm; }
+.land .meta { margin: 0 0 2mm; font-size: 8pt; }
+table.pyt { table-layout: fixed; width: 100%; margin: 0; }
+table.pyt th, table.pyt td { padding: 1.15mm 0; text-align: center; font-size: 7.1pt; letter-spacing: -0.1pt; border: 0.3pt solid #ddd; font-family: "Segoe UI", Arial, sans-serif; }
+table.pyt th { background: #1f4e79; color: #fff; font-weight: 700; }
+table.pyt th.ini { width: 6mm; }
+table.pyt tbody th.ini { background: #dde8f3; color: #1f4e79; }
+table.pyt td.gi { background: #fbf7ee; } table.pyt td.gu { background: #f1f6f8; } table.pyt td.gü { background: #f6f1f8; }
+table.pyt td.hsk, .hskc { color: #c0392b; font-weight: 700; }
+.pyt-notes { font-size: 8.5pt; margin-top: 2mm; line-height: 1.35; }
+.pyt-notes p { margin: 0.8mm 0; }
+
+/* inglés B2 */
+.cv-en { font-size: 30pt; font-style: italic; opacity: .9; margin: 8mm 0; line-height: 1.25; }
+.dv-en { font-size: 40pt; font-style: italic; margin: 6mm 0; }
+table.vocab td:nth-child(1) { color: #1f4e79; font-weight: 600; white-space: normal; width: 42mm; }
+table.vocab td:nth-child(2) { color: #1d1d1f; white-space: normal; }
+table.vocab td.ex { font-style: italic; color: #444; font-size: 9pt; }
+.dialog .line b { width: auto; min-width: 14mm; }
+.dialog.text p { margin: 0 0 2mm; text-align: justify; }
+.cat { font-size: 10pt; color: #1f4e79; margin: 4mm 0 1mm; text-transform: uppercase; letter-spacing: 1pt; }
+ul.ex li { display: block; margin: 1mm 0; }
+ul.ex .es { display: block; padding: 0; font-style: italic; }
+.chip { font-family: "Segoe UI", Arial, sans-serif; font-size: 10pt; }
+.readbox { font-family: "Segoe UI", Arial, sans-serif; font-size: 10pt; }
+ol.mc { padding-left: 6mm; } ol.mc li { margin: 1.5mm 0 2.5mm; break-inside: avoid; }
+ol.mc ol { list-style: lower-alpha; margin: 0.5mm 0 0; }
+.kw { font-weight: 700; color: #1f4e79; letter-spacing: 1pt; }
+.corr td:first-child { text-decoration: line-through; color: #a33; }
+.corr td:nth-child(2) { color: #1a7a3a; font-weight: 600; }
+table.vocab td i { color: #555; font-size: 9pt; }
+.ex { font-style: italic; color: #444; }
